@@ -1,0 +1,27 @@
+{
+  "name": "nodejs_graphql",
+  "version": "1.0.0",
+  "main": "./src/app.mjs",
+  "scripts": {
+    "dev": "node --watch ./src/app.mjs",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/svadikari/nodejs_graphql.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/svadikari/nodejs_graphql/issues"
+  },
+  "homepage": "https://github.com/svadikari/nodejs_graphql#readme",
+  "description": "",
+  "dependencies": {
+    "@apollo/server": "^5.0.0",
+    "dotenv": "^17.2.1",
+    "graphql": "^16.11.0",
+    "mongoose": "^8.18.0"
+  }
+}
