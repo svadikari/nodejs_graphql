@@ -8,11 +8,14 @@ This is a GraphQL-based API that handles orders management. The project uses mod
 
 ## Tech Stack
 
-- Node.js
-- Apollo Server 5.0.0
-- GraphQL 16.11.0
-- Mongoose 8.18.0
-- dotenv for environment configuration
+| Technology    | Version | Description                                    |
+|--------------|---------|------------------------------------------------|
+| Node.js      | Runtime | JavaScript runtime environment                 |
+| Apollo Server | 5.0.0   | GraphQL server implementation                 |
+| GraphQL      | 16.11.0 | Query language and runtime for APIs           |
+| Mongoose     | 8.18.0  | MongoDB object modeling tool                  |
+| Axios        | 1.11.0  | Promise-based HTTP client                     |
+| dotenv       | 17.2.1  | Environment variables management              |
 
 ## Project Structure
 
@@ -28,10 +31,61 @@ src/
     └── schema.mjs      # GraphQL schema definitions
 ```
 
+## Client Usage
+
+This project includes Axios for making HTTP requests. Here's how to consume the GraphQL API from a client:
+
+```javascript
+const axios = require('axios');
+
+// Example: Querying orders
+async function getOrders() {
+  const response = await axios.post('http://localhost:4000/graphql', {
+    query: `
+      query {
+        orders {
+          id
+          customerName
+          status
+          items {
+            name
+            quantity
+            price
+          }
+        }
+      }
+    `
+  });
+  
+  return response.data.data.orders;
+}
+
+// Example: Creating a new order
+async function createOrder(orderData) {
+  const response = await axios.post('http://localhost:4000/graphql', {
+    query: `
+      mutation CreateOrder($input: OrderInput!) {
+        createOrder(input: $input) {
+          id
+          customerName
+          status
+        }
+      }
+    `,
+    variables: {
+      input: orderData
+    }
+  });
+
+  return response.data.data.createOrder;
+}
+```
+
 ## Prerequisites
 
-- Node.js
-- MongoDB
+- Node.js (v18 or higher)
+- MongoDB (v4.4 or higher)
+- npm (v8 or higher)
 
 ## Installation
 
@@ -69,6 +123,70 @@ The GraphQL playground will be available at `http://localhost:4000/graphql`
 - Error handling middleware
 - Hot reload during development
 
+## API Documentation
+
+### Queries
+```graphql
+# Get all orders
+query {
+  orders {
+    id
+    customerName
+    orderDate
+    status
+    items {
+      name
+      quantity
+      price
+    }
+  }
+}
+
+# Get a single order by ID
+query {
+  order(id: "orderId") {
+    id
+    customerName
+    orderDate
+    status
+    items {
+      name
+      quantity
+      price
+    }
+  }
+}
+```
+
+### Mutations
+```graphql
+# Create a new order
+mutation {
+  createOrder(input: {
+    customerName: "John Doe",
+    items: [
+      {
+        name: "Product 1",
+        quantity: 2,
+        price: 29.99
+      }
+    ]
+  }) {
+    id
+    customerName
+    status
+  }
+}
+
+# Update order status
+mutation {
+  updateOrderStatus(id: "orderId", status: "SHIPPED") {
+    id
+    status
+  }
+}
+```
+
 ## Contributing
 
 1. Fork the repository
@@ -84,6 +202,13 @@ This project is licensed under the ISC License.
 ## Author
 
 Created by Shyam Vadikari
+
+## Support
+
+If you have any questions or need help with integration, please feel free to:
+1. Open an issue
+2. Create a discussion
+3. Fork the project and submit a PR
 
 ## Links
 

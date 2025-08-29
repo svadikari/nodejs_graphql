@@ -5,6 +5,7 @@ import {
     getOrders,
     getOrdersByStatus,
     getOrdersByUserId,
+    getProductDetails,
     getUserById,
     getUsers
 } from './handlers.mjs'
@@ -25,4 +26,7 @@ export const resolvers = {
     User: {
         orders: (parent, args) => getOrdersByUserId(parent.id)
     },
+    OrderItem: {
+        productDetails: (parent, args) => getProductDetails(parent.productId)
+    }
 }

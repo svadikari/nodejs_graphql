@@ -1,5 +1,6 @@
 import {Order, User} from './models.mjs'
 import {customErrorHandler, ErrorTypes} from '../error_handler.mjs'
+import {getProductDetailsById} from '../products/product-client.mjs'
 
 const createUser = async (userPayload) => {
     try {
@@ -32,10 +33,10 @@ const createOrder = async (orderPayload) => {
     }
 }
 
-const getOrderByOrderNumber = async (orderNumber) => {
-    const order = Order.findOne({orderNumber: orderNumber});
+const getOrderByOrderNumber = async (orderNum) => {
+    const order = await Order.findOne({orderNumber: orderNum});
     if (!order.orderNumber) {
-        customErrorHandler(ErrorTypes.RECORD_NOT_FOUND, `Order not found for ${orderNumber}`);
+        customErrorHandler(ErrorTypes.RECORD_NOT_FOUND, `Order not found for ${orderNum}`);
     }
     return order;
 }
@@ -52,6 +53,10 @@ const getOrders = async () => {
     return await Order.find();
 }
 
+const getProductDetails = async (productId) => {
+    return await getProductDetailsById(productId)
+}
+
 export {
     getUsers,
     getOrders,
@@ -60,5 +65,6 @@ export {
     createOrder,
     getUserById,
     getOrderByOrderNumber,
-    getOrdersByUserId
+    getOrdersByUserId,
+    getProductDetails,
 }
